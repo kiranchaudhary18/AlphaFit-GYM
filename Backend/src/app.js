@@ -40,6 +40,14 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/gallery', galleryRoutes);
 app.use('/api/contact', contactRoutes);
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'AlphaFit Gym API is running',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',

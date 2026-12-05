@@ -46,3 +46,20 @@ test('contact enquiry validates submissions and reports missing email configurat
   const responseBody = await validResponse.json();
   assert.match(responseBody.message, /GYM_INQUIRY_EMAIL/);
 });
+
+test('API root and health endpoints report that the service is running', async () => {
+  const rootResponse = await fetch(baseUrl);
+  assert.equal(rootResponse.status, 200);
+  assert.deepEqual(await rootResponse.json(), {
+    status: 'ok',
+    message: 'AlphaFit Gym API is running',
+    health: '/api/health',
+  });
+
+  const healthResponse = await fetch(`${baseUrl}/api/health`);
+  assert.equal(healthResponse.status, 200);
+  assert.deepEqual(await healthResponse.json(), {
+    status: 'ok',
+    message: 'AlphaFit Gym API is healthy',
+  });
+});
