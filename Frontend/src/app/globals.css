@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  --brand-slate-blue: #3d4f5a;
+  --brand-fog: #e2dece;
+  --brand-aloe: #73795d;
+  --brand-charcoal: #2e2c26;
+
+  --background: var(--brand-fog);
+  --surface: var(--brand-fog);
+  --surface-raised: var(--brand-fog);
+  --text-primary: var(--brand-charcoal);
+  --text-secondary: var(--brand-charcoal);
+  --border: rgb(115 121 93 / 35%);
+  --border-strong: var(--brand-aloe);
+  --button-primary: var(--brand-slate-blue);
+  --button-primary-text: var(--brand-fog);
+  --button-secondary: var(--brand-charcoal);
+  --button-secondary-text: var(--brand-fog);
+  --focus-ring: var(--brand-slate-blue);
+  --elevation-card: 0 8px 24px rgb(46 44 38 / 8%);
+  --elevation-dialog: 0 20px 60px rgb(46 44 38 / 24%);
+  --shape-control: 0.375rem;
+  --shape-card: 0.625rem;
+  --shape-dialog: 0.75rem;
+  --space-section: clamp(3rem, 7vw, 6rem);
+  --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-slate-blue: var(--brand-slate-blue);
+  --color-fog: var(--brand-fog);
+  --color-aloe: var(--brand-aloe);
+  --color-charcoal: var(--brand-charcoal);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-brand: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-button-primary: var(--button-primary);
+  --color-button-primary-text: var(--button-primary-text);
+  --color-button-secondary: var(--button-secondary);
+  --color-button-secondary-text: var(--button-secondary-text);
+  --color-focus-ring: var(--focus-ring);
+  --font-sans: var(--font-body);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-dialog: var(--shape-dialog);
+  --shadow-card: var(--elevation-card);
+  --shadow-dialog: var(--elevation-dialog);
+  --spacing-section: var(--space-section);
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 80rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-slate-blue);
+  color: var(--brand-fog);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.text-display {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.text-heading-xl {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+@media (min-width: 64rem) {
+  .text-heading-xl {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  }
+}
+
+.text-heading-lg {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.text-body-lg {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.section-space {
+  padding-block: var(--space-section);
+}
+
+.hero-image-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(46 44 38 / 94%) 0%,
+      rgb(46 44 38 / 82%) 42%,
+      rgb(46 44 38 / 38%) 100%
+    ),
+    linear-gradient(0deg, rgb(46 44 38 / 35%), transparent 55%);
+}
+
+.hero-image-scrim::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(46 44 38 / 28%);
+  content: "";
+}
+
+.animate-fade-in {
+  animation: fade-in 400ms ease-out both;
+}
+
+.animate-slide-up {
+  animation: slide-up 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.transition-interactive {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
