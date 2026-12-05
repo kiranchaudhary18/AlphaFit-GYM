@@ -33,21 +33,26 @@ let simulatePhoneIndexRace = false;
 test('development CORS allows only the configured and local Next.js origins', () => {
   const originalEnvironment = process.env.NODE_ENV;
   const originalFrontendUrl = process.env.FRONTEND_URL;
+  const originalAdminUrl = process.env.ADMIN_URL;
   const originalCorsOrigin = process.env.CORS_ORIGIN;
 
   process.env.NODE_ENV = 'development';
   process.env.FRONTEND_URL = 'http://localhost:3000';
+  process.env.ADMIN_URL = 'https://admin.example.test';
   process.env.CORS_ORIGIN = 'http://localhost:3000';
 
   try {
     assert.deepEqual(getAllowedOrigins(), [
       'http://localhost:3000',
+      'https://admin.example.test',
       'http://localhost:3001',
     ]);
   } finally {
     process.env.NODE_ENV = originalEnvironment;
     if (originalFrontendUrl === undefined) delete process.env.FRONTEND_URL;
     else process.env.FRONTEND_URL = originalFrontendUrl;
+    if (originalAdminUrl === undefined) delete process.env.ADMIN_URL;
+    else process.env.ADMIN_URL = originalAdminUrl;
     if (originalCorsOrigin === undefined) delete process.env.CORS_ORIGIN;
     else process.env.CORS_ORIGIN = originalCorsOrigin;
   }

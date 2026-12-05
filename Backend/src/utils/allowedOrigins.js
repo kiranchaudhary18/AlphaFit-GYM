@@ -11,7 +11,11 @@ const normalizeOrigin = (value) => {
 };
 
 export const getAllowedOrigins = () => {
-  const configuredOrigins = [process.env.FRONTEND_URL, process.env.CORS_ORIGIN]
+  const configuredOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
+    process.env.CORS_ORIGIN,
+  ]
     .filter(Boolean)
     .flatMap((value) => value.split(','))
     .map((origin) => normalizeOrigin(origin.trim()))
