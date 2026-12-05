@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import connectDB from './config/db.js';
 import { getAllowedOrigins } from './utils/allowedOrigins.js';
 import authRoutes from './routes/authRoutes.js';
 import membershipRoutes from './routes/membershipRoutes.js';
@@ -22,6 +23,14 @@ app.use(
     credentials: true,
   }),
 );
+app.use('/api', async (req, _res, next) => {
+  if (req.path === '/health' || process.env.NODE_ENV === 'test') {
+    return next();
+  }
+
+  await connectDB();
+  return next();
+});
 app.post(
   '/api/payments/razorpay/webhook',
   express.raw({ type: 'application/json', limit: '1mb' }),

@@ -3,6 +3,7 @@ import { after, before, test } from 'node:test';
 import User from '../src/models/User.js';
 import { emailService } from '../src/services/emailService.js';
 import { imageUploadService } from '../src/services/imageUploadService.js';
+import { setAuthCookie } from '../src/utils/authToken.js';
 import { getAllowedOrigins } from '../src/utils/allowedOrigins.js';
 
 process.env.JWT_SECRET = 'test-only-secret-that-is-never-used-outside-tests';
@@ -49,6 +50,27 @@ test('development CORS allows only the configured and local Next.js origins', ()
     else process.env.FRONTEND_URL = originalFrontendUrl;
     if (originalCorsOrigin === undefined) delete process.env.CORS_ORIGIN;
     else process.env.CORS_ORIGIN = originalCorsOrigin;
+  }
+});
+
+test('production auth cookies support cross-origin frontend requests', () => {
+  const originalEnvironment = process.env.NODE_ENV;
+  const cookies = [];
+  const response = {
+    clearCookie() {},
+    cookie(_name, _token, options) {
+      cookies.push(options);
+    },
+  };
+
+  process.env.NODE_ENV = 'production';
+
+  try {
+    setAuthCookie(response, 'test-token');
+    assert.equal(cookies[0].sameSite, 'none');
+    assert.equal(cookies[0].secure, true);
+  } finally {
+    process.env.NODE_ENV = originalEnvironment;
   }
 });
 

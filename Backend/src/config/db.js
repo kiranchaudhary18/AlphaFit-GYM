@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import User from '../models/User.js';
 
 const connection = mongoose.connection;
+let connectionPromise;
 
 const ensureUserIdentityIndexes = async () => {
   const collection = User.collection;
@@ -63,6 +64,7 @@ connection.on('reconnected', () => {
 });
 
 connection.on('disconnected', () => {
+  connectionPromise = undefined;
   console.warn('MongoDB disconnected.');
 });
 
@@ -81,9 +83,20 @@ const connectDB = async () => {
     return connection;
   }
 
-  await mongoose.connect(MONGODB_URI);
-  await ensureUserIdentityIndexes();
-  return connection;
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(MONGODB_URI)
+      .then(async () => {
+        await ensureUserIdentityIndexes();
+        return connection;
+      })
+      .catch((error) => {
+        connectionPromise = undefined;
+        throw error;
+      });
+  }
+
+  return connectionPromise;
 };
 
 export default connectDB;
