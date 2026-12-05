@@ -5,8 +5,9 @@ Next.js App Router frontend foundation for AlphaFit Gym. Website pages and authe
 ## Development setup
 
 1. Copy `.env.local.example` to `.env.local`.
-2. Set `NEXT_PUBLIC_API_URL` to the backend API base URL and
-   `NEXT_PUBLIC_ADMIN_URL` to the standalone admin app URL.
+2. Set `NEXT_PUBLIC_API_URL` to `/api`, `API_PROXY_TARGET` to the backend
+   origin (without `/api`), and `NEXT_PUBLIC_ADMIN_URL` to the standalone
+   admin app URL. The API proxy keeps authentication cookies same-origin.
 3. Install dependencies if needed and run the development server:
 
 ```bash
