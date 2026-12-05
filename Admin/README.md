@@ -28,8 +28,9 @@ you want website links to open the admin app.
 
 Create a Vercel project from this repository and set its Root Directory to
 `Admin`. Enable **Include source files outside of the Root Directory** because
-the admin app reuses components from `Frontend/`. Use the default Next.js build
-and install commands.
+the admin app reuses components from `Frontend/`. The `vercel.json` install
+command installs dependencies from both `Frontend/` and `Admin/`; keep the
+default Next.js build command.
 
 Set these Production environment variables in the Admin Vercel project:
 
